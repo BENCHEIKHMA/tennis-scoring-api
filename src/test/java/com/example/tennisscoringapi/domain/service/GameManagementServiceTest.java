@@ -1,10 +1,7 @@
-package com.example.tennisscoringapi.domain;
+package com.example.tennisscoringapi.domain.service;
 
 import com.example.tennisscoringapi.domain.model.Game;
-import com.example.tennisscoringapi.domain.service.GameManagementServiceImpl;
-import com.example.tennisscoringapi.domain.service.ScoreManagementServiceImpl;
 import com.example.tennisscoringapi.domain.service.port.GameManagementService;
-import com.example.tennisscoringapi.domain.service.port.ScoreManagementService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -16,12 +13,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class GameManagementServiceTest {
 
     private GameManagementService gameManagement;
-    private ScoreManagementService scoreManagement;
 
     @BeforeEach
     public void setUp() {
-        scoreManagement = new ScoreManagementServiceImpl();
-        gameManagement = new GameManagementServiceImpl(scoreManagement);
+        gameManagement = new GameManagementServiceImpl();
     }
 
     @Test

@@ -5,9 +5,7 @@ import com.example.tennisscoringapi.application.service.GameService;
 import com.example.tennisscoringapi.application.service.GameServiceImpl;
 import com.example.tennisscoringapi.domain.model.Game;
 import com.example.tennisscoringapi.domain.service.GameManagementServiceImpl;
-import com.example.tennisscoringapi.domain.service.ScoreManagementServiceImpl;
 import com.example.tennisscoringapi.domain.service.port.GameManagementService;
-import com.example.tennisscoringapi.domain.service.port.ScoreManagementService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -24,8 +22,7 @@ public class GameServiceTest {
 
     @BeforeEach
     public void setUp() {
-        ScoreManagementService calculator = new ScoreManagementServiceImpl();
-        gameManagement = new GameManagementServiceImpl(calculator);
+        gameManagement = new GameManagementServiceImpl();
         gameService = new GameServiceImpl(gameManagement);
     }
 
