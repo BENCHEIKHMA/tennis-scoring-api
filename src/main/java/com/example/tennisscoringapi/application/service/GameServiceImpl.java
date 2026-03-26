@@ -24,6 +24,7 @@ public class GameServiceImpl implements GameService {
         return gameManagementService.gameScore(scoreSequence);
     }
 
+
     private void validateScoreSequence(String scoreSequence) {
         if (StringUtils.isEmpty(scoreSequence)) {
             log.error("Score sequence is null or empty");
