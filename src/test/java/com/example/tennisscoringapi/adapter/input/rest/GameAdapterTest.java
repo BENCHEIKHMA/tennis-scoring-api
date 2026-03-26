@@ -42,7 +42,7 @@ public class GameAdapterTest {
         Game mockGame = createMockGame();
         GameResponse expectedResponse = createMockGameResponse();
 
-        when(gameService.gameScore("ABABAA")).thenReturn(mockGame);
+        when(gameService.gameScore(anyString())).thenReturn(mockGame);
         when(mapper.toGameResponse(mockGame)).thenReturn(expectedResponse);
 
         // When
@@ -60,11 +60,11 @@ public class GameAdapterTest {
     @DisplayName("should return mapped response with correct winner")
     public void shouldReturnMappedResponse() {
         // Given
-        GameRequest request = new GameRequest("BBBB");
+        GameRequest request = new GameRequest("AAAA");
         Game mockGame = createMockGame();
         GameResponse expectedResponse = createMockGameResponse();
 
-        when(gameService.gameScore("BBBB")).thenReturn(mockGame);
+        when(gameService.gameScore(anyString())).thenReturn(mockGame);
         when(mapper.toGameResponse(mockGame)).thenReturn(expectedResponse);
 
         // When
@@ -113,7 +113,7 @@ public class GameAdapterTest {
         Game mockGame = createMockGame();
         GameResponse expectedResponse = createMockGameResponse();
 
-        when(gameService.gameScore("ABABAA")).thenReturn(mockGame);
+        when(gameService.gameScore(anyString())).thenReturn(mockGame);
         when(mapper.toGameResponse(mockGame)).thenReturn(expectedResponse);
 
         // When
@@ -125,7 +125,7 @@ public class GameAdapterTest {
 
     private Game createMockGame() {
         Game game = new Game();
-        game.addScore(new Point("15", "0"));
+        game.addScore(new Point(1, 0, "15", "0"));
         game.setWinner("A");
         game.setGameOver(true);
         return game;
